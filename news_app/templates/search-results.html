@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Результаты: {{ query }}{% endblock %}
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block-content">
+            <h3>Результаты: «{{ query }}»</h3>
+            {% if results %}
+            <p class="results-count">Найдено: {{ results|length }}</p>
+            {% for post in results %}
+            <div class="news-block__card">
+                <img src="{{ post.image_url }}" alt="{{ post.title }}" class="news-block__img">
+                <div class="news-block__info">
+                    <a href="{% url 'news_by_category' pk=post.category.pk %}" class="tag-link">#{{ post.category.name }}</a>
+                    <h4>{{ post.title|truncatewords:8 }}</h4>
+                    <span class="post-date">{{ post.created_at|date:"d.m.Y" }}</span>
+                    <p>{{ post.content|truncatewords:25 }}</p>
+                    <a href="{% url 'read_news_page' pk=post.pk %}" class="read-btn">Читать</a>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="alert-danger">
+                <h5>Ничего не найдено</h5>
+                <p>По запросу «{{ query }}» новостей не найдено.</p>
+                <a href="{% url 'search_page' %}" class="read-btn" style="margin-top:10px;">← Назад к поиску</a>
+            </div>
+            <script>alert('По запросу "{{ query }}" ничего не найдено.');</script>
+            {% endif %}
+        </div>
+         <div class="adv-block-content adv-desktop">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                {% for adv in advs %}
+                <div class="adv-card">
+                    <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="adv-block-content adv-mobile">
+        <h3>Реклама</h3>
+        <div class="adv-block__info">
+            {% for adv in advs|slice:":2" %}
+            <div class="adv-card">
+                <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

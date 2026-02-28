@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Поиск{% endblock %}
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block-content">
+            <h3>Поиск новостей</h3>
+            <form action="{% url 'search_results' %}" method="get" class="search-form">
+                <label for="q">Введите заголовок или ключевое слово</label>
+                <input id="q" name="q" type="text" placeholder="Например: политика, спорт..." required>
+                <button type="submit">Найти</button>
+            </form>
+        </div>
+        <div class="adv-block-content adv-desktop">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                {% for adv in advs %}
+                <div class="adv-card">
+                    <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="adv-block-content adv-mobile">
+        <h3>Реклама</h3>
+        <div class="adv-block__info">
+            {% for adv in advs|slice:":2" %}
+            <div class="adv-card">
+                <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

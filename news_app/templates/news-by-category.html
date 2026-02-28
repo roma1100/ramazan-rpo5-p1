@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block-content">
+            <h3>{{ category.name }}</h3>
+            {% for post in posts %}
+            <div class="news-block__card">
+                <img src="{{ post.image_url }}" alt="{{ post.title }}" class="news-block__img">
+                <div class="news-block__info">
+                    <a href="{% url 'news_by_category' pk=post.category.pk %}" class="tag-link">#{{ post.category.name }}</a>
+                    <h4>{{ post.title|truncatewords:8 }}</h4>
+                    <span class="post-date">{{ post.created_at|date:"d.m.Y" }}</span>
+                    <p>{{ post.content|truncatewords:25 }}</p>
+                    <a href="{% url 'read_news_page' pk=post.pk %}" class="read-btn">Читать</a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="no-posts">В этой категории новостей пока нет.</p>
+            {% endfor %}
+        </div>
+         <div class="adv-block-content adv-desktop">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                {% for adv in advs %}
+                <div class="adv-card">
+                    <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="adv-block-content adv-mobile">
+        <h3>Реклама</h3>
+        <div class="adv-block__info">
+            {% for adv in advs|slice:":2" %}
+            <div class="adv-card">
+                <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

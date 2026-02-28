@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<section class="read-news-section">
+    <div class="container-fluid read-layout">
+        <div class="read-content">
+            <a href="{% url 'news_by_category' pk=post.category.pk %}" class="tag-link">#{{ post.category.name }}</a>
+            <h1 class="read-title">{{ post.title }}</h1>
+            <span class="post-date">{{ post.created_at|date:"d.m.Y H:i" }}</span>
+            <img src="{{ post.image_url }}" alt="{{ post.title }}" class="rounded-img">
+            <div class="read-text">{{ post.content }}</div>
+        </div>
+         <div class="adv-block-content adv-desktop">
+            <h3>Реклама</h3>
+            <div class="adv-block__info">
+                {% for adv in advs %}
+                <div class="adv-card">
+                    <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="adv-block-content adv-mobile">
+        <h3>Реклама</h3>
+        <div class="adv-block__info">
+            {% for adv in advs|slice:":1" %}
+            <div class="adv-card">
+                <img src="{{ adv.image_url }}" alt="{{ adv.name }}">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% if related_posts %}
+<section class="related-news">
+    <div class="container-fluid">
+        <h3>Похожие новости</h3>
+        <div class="related-grid">
+            {% for rpost in related_posts %}
+            <a href="{% url 'read_news_page' pk=rpost.pk %}" class="related-card">
+                <img src="{{ rpost.image_url }}" alt="{{ rpost.title }}">
+                <div class="related-info">
+                    <span class="tag-link">#{{ rpost.category.name }}</span>
+                    <h4>{{ rpost.title|truncatewords:7 }}</h4>
+                    <span class="post-date">{{ rpost.created_at|date:"d.m.Y" }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

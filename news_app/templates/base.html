@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} | QazNews</title>
+    <link rel="stylesheet" href="{% static './css/style.css' %}">
+</head>
+
+<body>
+    <header class="header">
+        <div class="primary-header">
+            <div class="container">
+                <nav>
+                    <a href="{% url 'home_page' %}">Главная</a>
+                    <a href="{% url 'all_news_page' %}">О нас</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Контакты</a>
+                </nav>
+                <nav class="social-nav">
+                    <a href="#" aria-label="Threads">
+                        <img src="{% static './img/threads.svg' %}" alt="Threads">
+                    </a>
+                    <a href="#" aria-label="Telegram">
+                        <img src="{% static './img/telegram.svg' %}" alt="Telegram">
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <img src="{% static './img/instagram.svg' %}" alt="Instagram">
+                    </a>
+                </nav>
+                <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <nav>
+                <a href="{% url 'home_page' %}">Главная</a>
+                <a href="{% url 'all_news_page' %}">Все новости</a>
+                {% for category in categories %}
+                <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                {% endfor %}
+                <a href="{% url 'search_page' %}">Поиск</a>
+            </nav>
+        </div>
+
+        <div class="container">
+            <div class="secondary-header">
+                <div class="container-fluid">
+                    <a href="{% url 'admin:index' %}" class="login-link">
+                        <img src="{% static './img/user.svg' %}" alt="Войти">
+                        <span>Войти</span>
+                    </a>
+                    <a href="{% url 'home_page' %}" class="logo">
+                        <img src="{% static './img/qaznews.svg' %}" alt="QazNews">
+                    </a>
+                    <a href="tel:+77086962150" class="phone-link">
+                        <img src="{% static './img/phone.svg' %}" alt="Телефон">
+                        <span>+7 708 696 2150</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="third-header">
+                <div class="container-fluid">
+                    <nav class="category-nav">
+                        <a href="{% url 'all_news_page' %}">Все новости</a>
+                        {% for category in categories %}
+                        <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                        {% endfor %}
+                    </nav>
+                    <a href="{% url 'search_page' %}" class="search-link">
+                        <img src="{% static './img/search.svg' %}" alt="Поиск">
+                        <span>Поиск</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+      {% block content %}
+      {% endblock %}
+      <div class="adv-mobile-wrap">
+</div>
+</div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="{% url 'home_page' %}"><img src="{% static './img/qaznewsw.svg' %}" alt="QazNews"></a>
+            <nav class="footer-nav">
+                <a href="{% url 'all_news_page' %}">Все новости</a>
+                {% for category in categories %}
+                <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                {% endfor %}
+            </nav>
+            <p>TOO Qaznews 2026, Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('burgerBtn');
+        const menu = document.getElementById('mobileMenu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('open');
+            btn.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
